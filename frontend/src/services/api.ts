@@ -21,6 +21,8 @@ import type {
 } from "../types/api";
 
 const BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "";
+/** The full Kora Goods demo shop is served by the backend at /shop. */
+export const SHOP_URL = `${BASE}/shop/`;
 
 const KEY_STORAGE = "viona-access-key";
 

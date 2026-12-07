@@ -59,7 +59,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         @app.middleware("http")
         async def gate(request: Request, call_next):
             path = request.url.path
-            if request.method == "OPTIONS" or path == "/api/health":  # CORS preflight and host probes stay open
+            if request.method == "OPTIONS" or path == "/api/health" or path == "/shop" or path.startswith("/shop/"):  # CORS preflight, host probes and the public demo shop stay open
                 return await call_next(request)
             supplied = request.headers.get("x-viona-key", "")
             if not supplied:
@@ -89,6 +89,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(routes_scans.router)
     app.include_router(routes_records.router)
     app.include_router(routes_realtime.router)
+
+    # The Kora Goods demo shop is public and has no access to the API, so it sits outside the key gate.
+    from .shop import create_shop
+    app.mount("/shop", create_shop(base="/shop", expose_log=False))
 
     # Single-URL deployment: serve the built dashboard from the same process when it exists.
     dist = Path(settings.frontend_dir)

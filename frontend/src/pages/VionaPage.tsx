@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { api, ApiError } from "../services/api";
+import { api, ApiError, SHOP_URL } from "../services/api";
 import { useAsync } from "../hooks/useAsync";
 import { Banner, Card, ErrorBox, Loading } from "../components/ui";
 import type { RtScenario } from "../types/api";
@@ -34,7 +34,7 @@ export function VionaPage() {
         </p>
       </div>
 
-      <Card title="The website being attacked: Kora Goods" subtitle="A small fictional online shop built for the lab. Tap a screen to see it in full and what an attacker would go after.">
+      <Card title="The website being attacked: Kora Goods" subtitle="A complete fictional online shop built for the lab. Open it, or tap a screen to see what an attacker would go after.">
         <div className="grid c3 viona-shots">
           {SHOP_SCREENS.map((p) => (
             <Link key={p.id} to={`/viona/shop#${p.id}`} className="viona-shot">
@@ -44,7 +44,11 @@ export function VionaPage() {
             </Link>
           ))}
         </div>
-        <p style={{ margin: "12px 0 0" }}><Link to="/viona/shop">Open the full Kora Goods walkthrough</Link></p>
+        <div className="row" style={{ marginTop: 14 }}>
+          <a className="btn primary" href={SHOP_URL} target="_blank" rel="noopener noreferrer">Open the Kora Goods shop</a>
+          <Link className="btn" to="/viona/shop">What an attacker would go after</Link>
+        </div>
+        <p className="muted small" style={{ margin: "8px 0 0" }}>The shop is a complete working website: browse, search, add to cart, sign in (demo / demo-pass) and place a test order. Nothing is sold and no payment is taken.</p>
       </Card>
 
       <Card title="Run a simulated attack" subtitle="Each button starts a controlled simulation against Kora Goods traffic and takes you to Live detection.">

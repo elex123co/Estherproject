@@ -1,16 +1,17 @@
 import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Card } from "../components/ui";
+import { SHOP_URL } from "../services/api";
 
 export const SHOP_SCREENS = [
   {
     id: "home", title: "Home page", short: "The public front page with the product list.",
-    what: "The front page every visitor lands on. It lists the products and has a search box, a cart link and a sign-in link.",
+    what: "The front page every visitor lands on. It has a banner, category filters and the product list, with a search box, a cart link and a sign-in link.",
     target: "It is the busiest, most exposed page. A flood of requests aimed at it is what a denial-of-service attack looks like (DoS Hulk, DDoS in Viona). The server behind it can also be scanned for open ports (PortScan).",
   },
   {
     id: "product", title: "Product page", short: "One product with an Add to cart button.",
-    what: "Shows one product and lets a visitor add it to the cart. A product number that does not exist returns a not-found page.",
+    what: "Shows one product with its description, a quantity picker and an Add to cart button. A product number that does not exist returns a not-found page.",
     target: "Normal shoppers open a few products and leave. Very fast, repeated requests across many product pages look like automated crawling or probing, which is unlike normal browsing.",
   },
   {
@@ -30,7 +31,7 @@ export const SHOP_SCREENS = [
   },
   {
     id: "checkout", title: "Checkout", short: "A test order. No payment is taken.",
-    what: "Takes a name and a delivery note and places a test order. There are no payment fields and nothing is sold.",
+    what: "Takes a name, a made-up address and a note, and places a test order. There are no payment fields and nothing is sold.",
     target: "Normal customer traffic again. Together with the cart it forms the benign traffic that the attacks are mixed into.",
   },
 ] as const;
@@ -47,7 +48,7 @@ export function ShopPage() {
         <h1>Kora Goods</h1>
         <p className="muted">
           The website being protected and attacked in the lab. It is a fictional shop: no real products, no payments, and it is only run inside the isolated lab network.
-          <br /><Link to="/viona">Back to Viona</Link>
+          <br /><a href={SHOP_URL} target="_blank" rel="noopener noreferrer">Open the live shop</a> | <Link to="/viona">Back to Viona</Link>
         </p>
       </div>
       {SHOP_SCREENS.map((p) => (
