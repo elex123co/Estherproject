@@ -21,8 +21,8 @@ import type {
 } from "../types/api";
 
 const BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "";
-/** The full Kora Goods demo shop is served by the backend at /shop. */
-export const SHOP_URL = `${BASE}/shop/`;
+/** The Kora Goods demo shop lives at /shop on the same address as the dashboard (Netlify forwards /shop to the backend). */
+export const SHOP_URL = "/shop/";
 
 const KEY_STORAGE = "viona-access-key";
 

@@ -6,6 +6,19 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# The Kora Goods demo shop is served by the backend. Forward /shop to it so the link works from this site.
+[[redirects]]
+  from = "/shop"
+  to = "https://estherproject-39f9.onrender.com/shop/"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/shop/*"
+  to = "https://estherproject-39f9.onrender.com/shop/:splat"
+  status = 200
+  force = true
+
 # Single-page app: every path serves index.html.
 [[redirects]]
   from = "/*"
