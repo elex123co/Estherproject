@@ -130,3 +130,7 @@ cd frontend && npm run build
 - Per-record feature vectors are stored only for flagged records, capped per scan (`NID_MAX_FEATURE_ROWS`). The feature panel shows model-wide importance (tree models only), not per-record explanations.
 - Reports: CSV export, and the Reports page prints to PDF via the browser.
 - Full CICIDS2017 (~2.8M rows) needs several GB of RAM to train; use `--max-rows` otherwise.
+
+## Live detection lab
+
+`labshop/` holds a small fictional web shop (Kora Goods) that acts as the protected machine in an isolated lab. It takes no payments. `sensor/forward_flows.py` sends flows from CICFlowMeter's CSV to a live Viona session. See `docs/lab.md` for the full setup. Capturing packets and extracting flows is done by CICFlowMeter, not by Viona.
