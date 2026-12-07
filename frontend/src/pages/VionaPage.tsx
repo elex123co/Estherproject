@@ -4,15 +4,7 @@ import { api, ApiError } from "../services/api";
 import { useAsync } from "../hooks/useAsync";
 import { Banner, Card, ErrorBox, Loading } from "../components/ui";
 import type { RtScenario } from "../types/api";
-
-const PAGES = [
-  { to: "/live", img: "live_attack", title: "Live detection", text: "Start a simulated attack and watch it being detected second by second." },
-  { to: "/", img: "overview", title: "Overview", text: "Totals, alerts by risk level and the most frequent predicted attack categories." },
-  { to: "/alerts", img: "alerts", title: "Alerts and review", text: "Every flagged or uncertain record with prediction, confidence and risk." },
-  { to: "/model", img: "model", title: "Model performance", text: "The three classifiers compared, with per-class results and confusion matrix." },
-  { to: "/risk-rules", img: "rules", title: "Risk rules", text: "How a prediction and its confidence become a risk level." },
-  { to: "/upload", img: "upload", title: "Upload and analyze", text: "Score your own flow CSV file." },
-];
+import { SHOP_SCREENS } from "./ShopPage";
 
 export function VionaPage() {
   const navigate = useNavigate();
@@ -38,11 +30,24 @@ export function VionaPage() {
       <div className="page-head">
         <h1>Viona</h1>
         <p className="muted">
-          A tour of the system for students. Tap any screen to open the real page, or run a simulated attack below and watch it being detected.
+          Viona watches the traffic going to a website and flags potential intrusions. This page shows the website being protected, and lets you launch a simulated attack against it.
         </p>
       </div>
 
-      <Card title="Run a simulated attack" subtitle="Each button starts a controlled simulation and takes you to Live detection.">
+      <Card title="The website being attacked: Kora Goods" subtitle="A small fictional online shop built for the lab. Tap a screen to see it in full and what an attacker would go after.">
+        <div className="grid c3 viona-shots">
+          {SHOP_SCREENS.map((p) => (
+            <Link key={p.id} to={`/viona/shop#${p.id}`} className="viona-shot">
+              <img src={`/viona/shop_${p.id}.jpg`} alt={`Kora Goods ${p.title}`} loading="lazy" />
+              <strong>{p.title}</strong>
+              <span className="muted small">{p.short}</span>
+            </Link>
+          ))}
+        </div>
+        <p style={{ margin: "12px 0 0" }}><Link to="/viona/shop">Open the full Kora Goods walkthrough</Link></p>
+      </Card>
+
+      <Card title="Run a simulated attack" subtitle="Each button starts a controlled simulation against Kora Goods traffic and takes you to Live detection.">
         {loading && <Loading />}
         {error && <ErrorBox error={error} onRetry={reload} />}
         {err && <ErrorBox error={err} />}
@@ -61,29 +66,17 @@ export function VionaPage() {
               ))}
             </div>
             <p className="muted small" style={{ margin: 0 }}>
-              To build your own attack (choose the attack class, start time, length and rate), open <Link to="/live">Live detection</Link> and use Add attack phase.
+              To build your own attack (choose the attack type, start time, length and rate), open <Link to="/live">Live detection</Link> and use Add attack phase.
               No packets are sent over any network. Flagged records are potential intrusions, not confirmed attacks.
             </p>
           </div>
         )}
       </Card>
 
-      <Card title="Interface preview" subtitle="Tap a screen to open that page.">
-        <div className="grid c3 viona-shots">
-          {PAGES.map((p) => (
-            <Link key={p.to} to={p.to} className="viona-shot">
-              <img src={`/viona/${p.img}.jpg`} alt={`${p.title} page`} loading="lazy" />
-              <strong>{p.title}</strong>
-              <span className="muted small">{p.text}</span>
-            </Link>
-          ))}
-        </div>
-      </Card>
-
       <Card title="Real attack traffic" subtitle="Only inside the isolated lab.">
         <p style={{ margin: 0 }}>
-          The simulator never touches a network. To see real traffic detected, the lab guide (docs/lab.md in the project) sets up host-only virtual machines,
-          the Kora Goods practice shop as the target, a flow extractor and a forwarder that sends flows to Live detection through the External feed.
+          The simulator never touches a network. To see real traffic against Kora Goods detected, the lab guide (docs/lab.md in the project) sets up host-only virtual machines,
+          a flow extractor and a forwarder that sends the flows to Live detection through the External feed.
           Do not aim any tool at a network or site you do not own.
         </p>
       </Card>

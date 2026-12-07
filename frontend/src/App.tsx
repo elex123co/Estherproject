@@ -5,6 +5,7 @@ import { ScanProvider } from "./context/ScanContext";
 import { AppLayout } from "./layouts/AppLayout";
 import { AlertsPage } from "./pages/AlertsPage";
 import { VionaPage } from "./pages/VionaPage";
+import { ShopPage } from "./pages/ShopPage";
 import { LivePage } from "./pages/LivePage";
 import { ModelPage } from "./pages/ModelPage";
 import { OverviewPage } from "./pages/OverviewPage";
@@ -24,6 +25,7 @@ export default function App() {
             <Route element={<AppLayout />}>
               <Route index element={<OverviewPage />} />
               <Route path="viona" element={<VionaPage />} />
+              <Route path="viona/shop" element={<ShopPage />} />
               <Route path="live" element={<LivePage />} />
               <Route path="traffic" element={<TrafficPage />} />
               <Route path="alerts" element={<AlertsPage />} />
