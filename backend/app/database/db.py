@@ -147,8 +147,17 @@ class Database:
             with self.connect() as conn:
                 conn.executescript(SCHEMA)
             return
+        import psycopg
         from psycopg.rows import dict_row
         from psycopg_pool import ConnectionPool
+
+        # One plain connection first: the pool only reports "PoolTimeout", which hides the real cause
+        # (wrong password, wrong host, project paused). This raises psycopg's own message instead.
+        try:
+            psycopg.connect(self.url, connect_timeout=15).close()
+        except Exception as exc:  # noqa: BLE001
+            reason = " ".join(str(exc).split()) or type(exc).__name__
+            raise ConnectionError(reason[:300]) from exc
 
         # prepare_threshold=None: Supabase's pooled connection (transaction mode) does not support prepared statements.
         self._pool = ConnectionPool(

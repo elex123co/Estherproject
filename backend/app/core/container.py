@@ -39,7 +39,7 @@ def build_container(settings: Settings) -> Container:
             raise
         import logging
         logging.getLogger("nid").exception("Postgres is unreachable; using temporary local storage instead")
-        db_warning = f"Postgres unreachable ({type(exc).__name__}); using temporary local storage that is lost on restart."
+        db_warning = f"Postgres unreachable: {str(exc)[:300] or type(exc).__name__}. Using temporary local storage that is lost on restart."
         db = Database(settings.database_path, None)
         db.init()
     repo = Repository(db)
