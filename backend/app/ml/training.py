@@ -38,18 +38,34 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def load_dataset(data_path: Path) -> tuple[pd.DataFrame, list[dict]]:
+def _count_rows(path: Path) -> int:
+    with open(path, "rb") as fh:
+        return max(sum(chunk.count(b"\n") for chunk in iter(lambda: fh.read(1 << 22), b"")) - 1, 0)
+
+
+def load_dataset(data_path: Path, max_rows: int | None = None) -> tuple[pd.DataFrame, list[dict]]:
+    """Load every CSV. With max_rows, each file is stratified-sampled as it is read (same fraction for
+    all files, a little above max_rows to leave room for duplicate removal) so the full dataset never
+    has to fit in memory."""
     frames, files = [], []
-    for path in list_csv_files(data_path):
+    paths = list_csv_files(data_path)
+    frac = 1.0
+    if max_rows:
+        total = sum(_count_rows(p) for p in paths)
+        frac = min(1.0, max_rows * 1.25 / max(total, 1))
+    for path in paths:
         frame = read_csv(path)
         label_col = find_column(frame, [LABEL_COLUMN])
         if label_col is None:
             raise ValueError(f"{path.name} has no 'Label' column; supervised training needs labels.")
         if label_col != "Label":
             frame = frame.rename(columns={label_col: "Label"})
-        frames.append(frame)
         files.append({"name": path.name, "size_bytes": path.stat().st_size, "sha256": _sha256(path), "rows": len(frame)})
         log.info("Loaded %s: %d rows, %d columns", path.name, len(frame), frame.shape[1])
+        if frac < 1.0:
+            frame = stratified_sample(frame, int(len(frame) * frac), 42)
+            log.info("  sampled down to %d rows", len(frame))
+        frames.append(frame)
     combined = pd.concat(frames, ignore_index=True, sort=False)
     return combined, files
 
@@ -152,7 +168,7 @@ def run_training(
     started = time.time()
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    raw, files = load_dataset(data_path)
+    raw, files = load_dataset(data_path, max_rows)
     rows_loaded = len(raw)
 
     raw["Label"] = raw["Label"].map(normalize_label)

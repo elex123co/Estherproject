@@ -1,49 +1,189 @@
 {
-  "model_version": "20261022T195035Z-logistic_regression",
-  "selected_model": "logistic_regression",
+  "model_version": "20261024T144839Z-decision_tree",
+  "selected_model": "decision_tree",
   "selected": {
     "basis": "held-out test split",
-    "n_samples": 6000,
-    "accuracy": 0.9833333333333333,
+    "n_samples": 120040,
+    "accuracy": 0.9977090969676774,
     "macro_avg": {
-      "precision": 0.8979286089884634,
-      "recall": 0.9043006136455709,
-      "f1": 0.8993339672130236
+      "precision": 0.8428573724363723,
+      "recall": 0.8660956879108554,
+      "f1": 0.8531549763761137
     },
     "weighted_avg": {
-      "precision": 0.9856708344873558,
-      "recall": 0.9833333333333333,
-      "f1": 0.9843305910699228
+      "precision": 0.9978055094388144,
+      "recall": 0.9977090969676774,
+      "f1": 0.9977506760229393
     },
     "averaging_note": "Macro average: unweighted mean over classes that occur in the evaluated data, so minority attack classes count as much as BENIGN. Weighted average: mean weighted by class support.",
     "binary_detection": {
-      "true_positives": 2315,
-      "false_positives": 24,
-      "true_negatives": 3659,
-      "false_negatives": 2,
-      "precision": 0.9897392047883711,
-      "recall": 0.9991368148467846,
-      "f1": 0.9944158075601375,
-      "false_positive_rate": 0.0065164268259571,
-      "false_negative_rate": 0.0008631851532153647
+      "true_positives": 21439,
+      "false_positives": 128,
+      "true_negatives": 98426,
+      "false_negatives": 47,
+      "precision": 0.9940650067232346,
+      "recall": 0.9978125290887089,
+      "f1": 0.9959352426079483,
+      "false_positive_rate": 0.0012987803640643707,
+      "false_negative_rate": 0.0021874709112910734
     },
     "labels": [
       "BENIGN",
       "Bot",
       "DDoS",
+      "DoS GoldenEye",
       "DoS Hulk",
+      "DoS Slowhttptest",
+      "DoS slowloris",
       "FTP-Patator",
       "Heartbleed",
       "Infiltration",
       "PortScan",
       "SSH-Patator",
       "Web Attack - Brute Force",
+      "Web Attack - Sql Injection",
       "Web Attack - XSS"
     ],
     "confusion_matrix": [
       [
-        3659,
+        98426,
+        26,
+        4,
+        4,
+        22,
+        6,
+        2,
+        0,
+        0,
+        2,
+        53,
         1,
+        3,
+        3,
+        2
+      ],
+      [
+        16,
+        84,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        5859,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        6,
+        0,
+        0,
+        463,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        9,
+        0,
+        1,
+        1,
+        7993,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        3,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        1,
+        0,
+        238,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        250,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        294,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
         0,
         0,
         0,
@@ -51,12 +191,85 @@
         0,
         0,
         2,
-        5,
-        16
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
       ],
       [
         0,
-        116,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        7,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5869,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        159,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        65,
+        0,
+        34
+      ],
+      [
+        2,
+        0,
+        0,
         0,
         2,
         0,
@@ -65,96 +278,8 @@
         0,
         0,
         0,
-        0
-      ],
-      [
         0,
         0,
-        608,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      [
-        0,
-        2,
-        0,
-        600,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      [
-        0,
-        0,
-        1,
-        0,
-        187,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      [
-        0,
-        0,
-        0,
-        0,
-        0,
-        8,
-        1,
-        0,
-        0,
-        0,
-        0
-      ],
-      [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        17,
-        0,
-        0,
-        0,
-        0
-      ],
-      [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        430,
-        0,
-        0,
-        0
-      ],
-      [
-        0,
-        1,
-        0,
-        0,
-        2,
-        0,
-        0,
-        0,
-        190,
         0,
         0
       ],
@@ -168,138 +293,157 @@
         0,
         0,
         0,
-        54,
-        38
-      ],
-      [
-        1,
         0,
         0,
         0,
+        43,
         0,
-        0,
-        0,
-        0,
-        0,
-        27,
-        31
+        56
       ]
     ],
     "per_class": [
       {
         "label": "BENIGN",
-        "precision": 0.9994537011745425,
-        "recall": 0.9934835731740429,
-        "f1": 0.9964596949891067,
-        "support": 3683
+        "precision": 0.9995227118093284,
+        "recall": 0.9987012196359356,
+        "f1": 0.9991117968603288,
+        "support": 98554
       },
       {
         "label": "Bot",
-        "precision": 0.9666666666666667,
-        "recall": 0.9830508474576272,
-        "f1": 0.9747899159663865,
-        "support": 118
+        "precision": 0.7636363636363637,
+        "recall": 0.84,
+        "f1": 0.8000000000000002,
+        "support": 100
       },
       {
         "label": "DDoS",
-        "precision": 0.9983579638752053,
-        "recall": 1.0,
-        "f1": 0.9991783073130649,
-        "support": 608
+        "precision": 0.9991473396998636,
+        "recall": 0.9994882292732856,
+        "f1": 0.9993177554153164,
+        "support": 5862
+      },
+      {
+        "label": "DoS GoldenEye",
+        "precision": 0.9872068230277186,
+        "recall": 0.9830148619957537,
+        "f1": 0.9851063829787234,
+        "support": 471
       },
       {
         "label": "DoS Hulk",
-        "precision": 0.9966777408637874,
-        "recall": 0.9966777408637874,
-        "f1": 0.9966777408637874,
-        "support": 602
+        "precision": 0.9963849414111194,
+        "recall": 0.9977530895019349,
+        "f1": 0.9970685461236201,
+        "support": 8011
+      },
+      {
+        "label": "DoS Slowhttptest",
+        "precision": 0.9714285714285714,
+        "recall": 0.9834710743801653,
+        "f1": 0.9774127310061601,
+        "support": 242
+      },
+      {
+        "label": "DoS slowloris",
+        "precision": 0.984251968503937,
+        "recall": 0.9803921568627451,
+        "f1": 0.9823182711198428,
+        "support": 255
       },
       {
         "label": "FTP-Patator",
-        "precision": 0.9894179894179894,
-        "recall": 0.9946808510638298,
-        "f1": 0.9920424403183024,
-        "support": 188
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 294
       },
       {
         "label": "Heartbleed",
         "precision": 1.0,
-        "recall": 0.8888888888888888,
-        "f1": 0.9411764705882353,
-        "support": 9
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 2
       },
       {
         "label": "Infiltration",
-        "precision": 0.9444444444444444,
+        "precision": 0.7777777777777778,
         "recall": 1.0,
-        "f1": 0.9714285714285714,
-        "support": 17
+        "f1": 0.8750000000000001,
+        "support": 7
       },
       {
         "label": "PortScan",
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "support": 430
+        "precision": 0.9908829984804998,
+        "recall": 0.998299030447355,
+        "f1": 0.9945771903067278,
+        "support": 5879
       },
       {
         "label": "SSH-Patator",
-        "precision": 0.9895833333333334,
-        "recall": 0.9844559585492227,
-        "f1": 0.9870129870129869,
-        "support": 193
+        "precision": 0.99375,
+        "recall": 0.99375,
+        "f1": 0.99375,
+        "support": 160
       },
       {
         "label": "Web Attack - Brute Force",
-        "precision": 0.627906976744186,
-        "recall": 0.5806451612903226,
-        "f1": 0.6033519553072626,
-        "support": 93
+        "precision": 0.5701754385964912,
+        "recall": 0.6565656565656566,
+        "f1": 0.6103286384976525,
+        "support": 99
+      },
+      {
+        "label": "Web Attack - Sql Injection",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 4
       },
       {
         "label": "Web Attack - XSS",
-        "precision": 0.36470588235294116,
-        "recall": 0.5254237288135594,
-        "f1": 0.4305555555555556,
-        "support": 59
+        "precision": 0.6086956521739131,
+        "recall": 0.56,
+        "f1": 0.5833333333333334,
+        "support": 100
       }
     ]
   },
   "candidates_validation": {
     "random_forest": {
-      "fit_seconds": 2.34,
+      "fit_seconds": 21.53,
       "validation": {
-        "accuracy": 0.9871666666666666,
-        "macro_precision": 0.9038197745072822,
-        "macro_recall": 0.8954814852697083,
-        "macro_f1": 0.8970104396258441,
-        "weighted_f1": 0.9859282004960894,
-        "attack_recall": 0.9948208890807078,
-        "false_positive_rate": 0.0
+        "accuracy": 0.9976174608463846,
+        "macro_precision": 0.938153708696311,
+        "macro_recall": 0.8466213130577771,
+        "macro_f1": 0.8798172359001307,
+        "weighted_f1": 0.997592619307148,
+        "attack_recall": 0.9935309722157584,
+        "false_positive_rate": 0.0007001308940367112
       }
     },
     "decision_tree": {
-      "fit_seconds": 0.63,
+      "fit_seconds": 13.65,
       "validation": {
-        "accuracy": 0.9873333333333333,
-        "macro_precision": 0.9021951779435149,
-        "macro_recall": 0.8825862470413219,
-        "macro_f1": 0.8906224038492467,
-        "weighted_f1": 0.9869301380599805,
-        "attack_recall": 0.9948208890807078,
-        "false_positive_rate": 0.0013575889220743959
+        "accuracy": 0.9979673442185938,
+        "macro_precision": 0.8648575207958895,
+        "macro_recall": 0.9150010809229668,
+        "macro_f1": 0.8847056793427595,
+        "weighted_f1": 0.9979937272960041,
+        "attack_recall": 0.9982780285754177,
+        "false_positive_rate": 0.0011770316479457754
       }
     },
     "logistic_regression": {
-      "fit_seconds": 7.1,
+      "fit_seconds": 142.57,
       "validation": {
-        "accuracy": 0.984,
-        "macro_precision": 0.9035004751060487,
-        "macro_recall": 0.9060044713554158,
-        "macro_f1": 0.9029622344428493,
-        "weighted_f1": 0.9846789249207684,
-        "attack_recall": 0.998705222270177,
-        "false_positive_rate": 0.005973391257127342
+        "accuracy": 0.836754415194935,
+        "macro_precision": 0.41373997211695446,
+        "macro_recall": 0.9069864924288207,
+        "macro_f1": 0.4889398219391384,
+        "weighted_f1": 0.8887046976118856,
+        "attack_recall": 0.9992088239400568,
+        "false_positive_rate": 0.19659472568059827
       }
     }
   }

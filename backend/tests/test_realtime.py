@@ -180,15 +180,15 @@ def test_dashboard_served_and_access_password(workspace, tmp_path):
             os.environ.pop(k, None)
 
 
-def test_bundled_demo_model_loads_and_is_labelled_synthetic():
-    """The model shipped in demo_model/ must load with this code, or hosted deploys start without a model."""
+def test_bundled_model_loads_and_has_simulation_pool():
+    """The model shipped in demo_model/ (trained on CICIDS2017) must load with this code, or hosted deploys start without a model."""
     from pathlib import Path
     from app.ml.model_store import ModelStore
     d = Path(__file__).resolve().parents[2] / "demo_model"
     store = ModelStore(d / "intrusion_model.joblib", d / "model_metadata.json", d / "evaluation.json")
     store.load()
     assert store.loaded, store.error
-    assert store.is_synthetic and (d / "simulation_pool.joblib").exists()
+    assert (d / "simulation_pool.joblib").exists()
 
 
 def test_unreachable_postgres_falls_back_and_says_so(workspace):
