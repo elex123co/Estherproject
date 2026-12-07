@@ -4,6 +4,7 @@ import { HealthProvider } from "./context/HealthContext";
 import { ScanProvider } from "./context/ScanContext";
 import { AppLayout } from "./layouts/AppLayout";
 import { AlertsPage } from "./pages/AlertsPage";
+import { VionaPage } from "./pages/VionaPage";
 import { LivePage } from "./pages/LivePage";
 import { ModelPage } from "./pages/ModelPage";
 import { OverviewPage } from "./pages/OverviewPage";
@@ -22,6 +23,7 @@ export default function App() {
           <Routes>
             <Route element={<AppLayout />}>
               <Route index element={<OverviewPage />} />
+              <Route path="viona" element={<VionaPage />} />
               <Route path="live" element={<LivePage />} />
               <Route path="traffic" element={<TrafficPage />} />
               <Route path="alerts" element={<AlertsPage />} />

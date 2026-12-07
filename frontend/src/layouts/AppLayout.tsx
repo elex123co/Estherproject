@@ -8,6 +8,7 @@ import { fmtDateTime } from "../utils/format";
 
 const NAV = [
   { to: "/", label: "Overview", icon: "overview" },
+  { to: "/viona", label: "Viona", icon: "overview" },
   { to: "/live", label: "Live detection", icon: "live" },
   { to: "/traffic", label: "Traffic analysis", icon: "traffic" },
   { to: "/alerts", label: "Alerts and review", icon: "alerts" },
